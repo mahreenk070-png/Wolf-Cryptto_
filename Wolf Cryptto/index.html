@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wolf Cryptto</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --amber:   #e8960f;
+      --amber2:  #c97d08;
+      --amber-lt:#fff4e0;
+      --green:   #25d366;
+      --green2:  #1ab754;
+      --blue:    #2b6cff;
+      --red:     #e8372a;
+      --cyan:    #00b4d8;
+      --body-bg: #f5f6fa;
+      --card-bg: #ffffff;
+      --dark:    #141820;
+      --text:    #1e2230;
+      --muted:   #6b7280;
+      --border:  #e2e5ed;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ═══ NAVBAR ═══ */
+    .navbar {
+      background: #ffffff !important;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      padding: 12px 0;
+      position: sticky; top: 0; z-index: 1050;
+    }
+    .navbar-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem; letter-spacing: 2px; line-height: 1;
+      color: var(--dark) !important;
+    }
+    .navbar-brand .accent { color: var(--amber); }
+    .wolf-icon { width: 36px; height: 36px; margin-right: 9px; }
+
+    .nav-link-custom {
+      color: var(--muted) !important;
+      font-weight: 600; font-size: .9rem;
+      transition: color .2s;
+    }
+    .nav-link-custom:hover { color: var(--amber) !important; }
+
+    .btn-wa-nav {
+      background: var(--green); color: #fff; border: none; border-radius: 50px;
+      padding: 9px 20px; font-weight: 700; font-size: .88rem;
+      display: inline-flex; align-items: center; gap: 7px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(37,211,102,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-wa-nav:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,211,102,.45); color: #fff; }
+
+    /* ═══ HERO ═══ */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 88px 0 80px;
+      text-align: center;
+      background: linear-gradient(160deg, #fff 0%, #fef3da 55%, #fff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--amber-lt); border: 1px solid rgba(232,150,15,.3);
+      color: var(--amber2); font-size: .74rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 50px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      letter-spacing: 3px; line-height: .95; color: var(--dark); margin-bottom: 22px;
+    }
+    .hero h1 .amber { color: var(--amber); }
+    .hero-sub {
+      color: var(--muted); font-size: clamp(.95rem, 2vw, 1.08rem);
+      max-width: 520px; margin: 0 auto 34px; line-height: 1.78;
+    }
+    .btn-hero-wa {
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color: #fff; border: none; border-radius: 50px;
+      padding: 14px 34px; font-size: 1rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      box-shadow: 0 6px 26px rgba(37,211,102,.38);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-hero-wa:hover { transform: translateY(-3px); box-shadow: 0 12px 34px rgba(37,211,102,.52); color: #fff; }
+
+    .stats-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 46px; }
+    .stat-chip {
+      background: #fff; border: 1px solid var(--border); border-radius: 50px;
+      padding: 10px 22px; font-size: .87rem; color: var(--muted);
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+    .stat-chip strong { color: var(--amber); font-size: .96rem; }
+
+    /* ═══ SHARED ═══ */
+    .section-label {
+      font-size: .72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--amber2); font-weight: 700; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-label::before {
+      content: ''; display: inline-block; width: 26px; height: 2px;
+      background: var(--amber); border-radius: 2px;
+    }
+    .section-label.center { justify-content: center; }
+    .section-label.center::before { display: none; }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+    }
+
+    /* ═══ ABOUT ═══ */
+    .about-section { padding: 80px 0; background: var(--body-bg); }
+    .about-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      letter-spacing: 1.5px; line-height: 1.1; margin-bottom: 18px; color: var(--dark);
+    }
+    .about-section p { color: var(--muted); line-height: 1.85; font-size: .97rem; margin-bottom: 15px; }
+
+    .community-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    }
+    .community-card-body {
+      background: linear-gradient(135deg, #fef3da 0%, #fff8ee 60%, #fdf0f8 100%);
+      padding: 44px 28px; text-align: center;
+    }
+    .wolf-avatar {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber), var(--amber2));
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 8px 28px rgba(232,150,15,.35);
+      font-size: 2.2rem;
+    }
+    .community-card-body h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem; letter-spacing: 1.5px; margin-bottom: 10px; color: var(--dark);
+    }
+    .community-card-body p { color: var(--muted); font-size: .88rem; line-height: 1.65; max-width: 220px; margin: 0 auto 16px; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff8ec; border: 1px solid rgba(232,150,15,.3);
+      color: var(--amber2); font-size: .73rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 50px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    /* ═══ CHANNELS ═══ */
+    .channels-section { padding: 80px 0; background: #fff; }
+    .channels-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      letter-spacing: 1.5px; line-height: 1.1; margin-bottom: 10px; color: var(--dark);
+    }
+    .channels-section .lead-text { color: var(--muted); font-size: .95rem; line-height: 1.75; margin-bottom: 28px; }
+
+    .ch-btn {
+      display: flex; align-items: center; gap: 14px;
+      border: none; border-radius: 14px;
+      padding: 16px 22px; font-size: .97rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; color: #fff;
+      transition: transform .2s, box-shadow .2s;
+      width: 100%; margin-bottom: 12px;
+    }
+    .ch-btn .arrow { margin-left: auto; font-size: 1.1rem; transition: transform .2s; }
+    .ch-btn:hover { transform: translateX(5px); color: #fff; }
+    .ch-btn:hover .arrow { transform: translateX(5px); }
+    .ch-icon { font-size: 1.3rem; display: flex; align-items: center; }
+
+    .ch-wa  { background: linear-gradient(135deg,#25d366,#1ab754); box-shadow:0 4px 18px rgba(37,211,102,.25); }
+    .ch-wa:hover  { box-shadow:0 8px 28px rgba(37,211,102,.4); }
+    .ch-tg  { background: linear-gradient(135deg,#2b6cff,#1a52cc); box-shadow:0 4px 18px rgba(43,108,255,.25); }
+    .ch-tg:hover  { box-shadow:0 8px 28px rgba(43,108,255,.4); }
+    .ch-yt  { background: linear-gradient(135deg,#e8372a,#c02a1f); box-shadow:0 4px 18px rgba(232,55,42,.25); }
+    .ch-yt:hover  { box-shadow:0 8px 28px rgba(232,55,42,.4); }
+    .ch-tw  { background: linear-gradient(135deg,#00b4d8,#0090b0); box-shadow:0 4px 18px rgba(0,180,216,.25); }
+    .ch-tw:hover  { box-shadow:0 8px 28px rgba(0,180,216,.4); }
+
+    /* ═══ WHY JOIN ═══ */
+    .why-section { padding: 80px 0; background: var(--body-bg); }
+    .why-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      letter-spacing: 1.5px; margin-bottom: 10px; color: var(--dark);
+    }
+    .why-section .lead-text { color: var(--muted); font-size: .96rem; line-height: 1.75; margin-bottom: 42px; }
+
+    .why-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px 24px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.055);
+      height: 100%;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .why-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+    .why-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--amber-lt); border: 1px solid rgba(232,150,15,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 16px;
+    }
+    .why-card h5 { font-weight: 700; font-size: 1rem; margin-bottom: 8px; color: var(--dark); }
+    .why-card p { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0; }
+
+    /* ═══ FOOTER ═══ */
+    footer {
+      background: var(--dark); color: #e0e3ef;
+      padding: 60px 0 28px; text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.1rem; letter-spacing: 3px; margin-bottom: 8px; color: #fff;
+    }
+    .footer-logo .accent { color: var(--amber); }
+    .footer-tagline { color: #6b7490; font-size: .9rem; margin-bottom: 26px; }
+
+    .footer-email-link {
+      color: var(--amber); font-weight: 600; font-size: .97rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 26px; transition: opacity .2s;
+    }
+    .footer-email-link:hover { opacity: .75; color: var(--amber); }
+
+    .btn-footer-wa {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      color: #fff; border: none; border-radius: 50px;
+      padding: 13px 30px; font-size: .97rem; font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(37,211,102,.32);
+      transition: transform .2s, box-shadow .2s; margin-bottom: 32px;
+    }
+    .btn-footer-wa:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(37,211,102,.48); color: #fff; }
+
+    .footer-social { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; }
+    .footer-social a {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: #9096b0; font-size: 1rem; text-decoration: none;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .footer-social a:hover { transform: translateY(-3px); }
+    .footer-social a.wa:hover { background: var(--green); color:#fff; }
+    .footer-social a.tg:hover { background: var(--blue);  color:#fff; }
+    .footer-social a.yt:hover { background: var(--red);   color:#fff; }
+    .footer-social a.tw:hover { background: var(--cyan);  color:#fff; }
+
+    .footer-hr { height:1px; background:rgba(255,255,255,.07); margin:0 0 20px; border:none; }
+    .copy { color: #565b73; font-size: .79rem; }
+
+    /* ═══ FLOATING WA ═══ */
+    .float-wa {
+      position: fixed; bottom: 26px; right: 26px; z-index: 9999;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 22px rgba(37,211,102,.5);
+      text-decoration: none; color: #fff; font-size: 1.55rem;
+      animation: waPulse 2.8s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .float-wa:hover { transform: scale(1.12); animation: none; color:#fff; box-shadow:0 10px 30px rgba(37,211,102,.65); }
+    @keyframes waPulse {
+      0%,100%{ box-shadow:0 6px 22px rgba(37,211,102,.5); }
+      50%    { box-shadow:0 6px 34px rgba(37,211,102,.7), 0 0 0 10px rgba(37,211,102,.1); }
+    }
+
+    /* ═══ REVEAL ═══ */
+    .reveal { opacity:0; transform:translateY(26px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .d1{ transition-delay:.1s; } .d2{ transition-delay:.2s; } .d3{ transition-delay:.3s; } .d4{ transition-delay:.4s; }
+
+    @media(max-width:767px){
+      .about-section,.channels-section,.why-section{ padding:56px 0; }
+      .hero{ padding:60px 0 52px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════ NAVBAR ══════ -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <svg class="wolf-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 8 L20 32 L8 36 L20 42 L14 60 L30 50 L40 68 L50 50 L66 60 L60 42 L72 36 L60 32 L70 8 L52 22 L40 12 L28 22 Z" fill="#e8960f" opacity="0.9"/>
+        <circle cx="32" cy="36" r="4" fill="#fff"/>
+        <circle cx="48" cy="36" r="4" fill="#fff"/>
+        <path d="M34 48 Q40 54 46 48" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      WOLF<span class="accent">&nbsp;CRYPTTO</span>
+    </a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+      <i class="bi bi-list fs-2" style="color:var(--dark)"></i>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center gap-1 mb-2 mb-lg-0 me-3">
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#channels">Channels</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#why">Why Us</a></li>
+        <li class="nav-item"><a class="nav-link nav-link-custom" href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://wa.me/1234567890" class="btn-wa-nav" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp"></i> WhatsApp
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="container position-relative" style="z-index:1">
+    <div class="hero-badge">🐺 Official Crypto Community</div>
+    <h1>WOLF<br><span class="amber">CRYPTTO</span></h1>
+    <p class="hero-sub">Trade smarter. Grow faster. Daily signals, expert analysis, and mentorship from professionals — for every level of trader.</p>
+    <a href="https://wa.me/1234567890" class="btn-hero-wa" target="_blank" rel="noopener">
+      <i class="bi bi-whatsapp fs-5"></i> Join on WhatsApp
+    </a>
+    <div class="stats-strip">
+      <div class="stat-chip"><strong>10K+</strong>&nbsp;Members</div>
+      <div class="stat-chip"><strong>Daily</strong>&nbsp;Signals</div>
+      <div class="stat-chip"><strong>24/7</strong>&nbsp;Support</div>
+      <div class="stat-chip"><strong>Free</strong>&nbsp;to Join</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="section-label">Who We Are</div>
+        <h2>About Our<br>Community</h2>
+        <p>Our crypto community helps traders of all levels learn, share insights, and grow together. We provide daily trading updates, signals, and mentorship from professionals.</p>
+        <p>Whether you're a beginner or an experienced trader, we offer valuable discussions, technical analysis, and community support to help you achieve success in the crypto world.</p>
+      </div>
+      <div class="col-lg-6 reveal d2">
+        <div class="community-card">
+          <div class="community-card-body">
+            <div class="wolf-avatar">🐺</div>
+            <h3>Wolf Cryptto Community</h3>
+            <p>Join thousands of traders learning and growing together in the crypto space.</p>
+            <div class="live-badge"><div class="live-dot"></div> Active 24/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════ JOIN OUR CHANNELS ══════ -->
+<section class="channels-section" id="channels">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-xl-6 text-center mb-5 reveal">
+        <div class="section-label center">Connect With Us</div>
+        <h2>Join Our Channels</h2>
+        <p class="lead-text">Stay updated with our latest crypto insights, charts, and news by joining our official channels below.</p>
+      </div>
+    </div>
+    <div class="row justify-content-center reveal d1">
+      <div class="col-sm-10 col-md-7 col-lg-5">
+        <a href="https://wa.me/1234567890" class="ch-btn ch-wa" target="_blank" rel="noopener">
+          <span class="ch-icon"><i class="bi bi-whatsapp"></i></span>
+          WhatsApp Group
+          <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+        </a>
+        <a href="https://t.me/wolfcryptto" class="ch-btn ch-tg" target="_blank" rel="noopener">
+          <span class="ch-icon"><i class="bi bi-telegram"></i></span>
+          Telegram Channel
+          <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+        </a>
+        <div class="row g-3">
+          <div class="col-6">
+            <a href="https://youtube.com/@wolfcryptto" class="ch-btn ch-yt mb-0 justify-content-center" target="_blank" rel="noopener">
+              <span class="ch-icon"><i class="bi bi-youtube"></i></span> YouTube
+            </a>
+          </div>
+          <div class="col-6">
+            <a href="https://twitter.com/wolfcryptto" class="ch-btn ch-tw mb-0 justify-content-center" target="_blank" rel="noopener">
+              <span class="ch-icon"><i class="bi bi-twitter-x"></i></span> Twitter
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════ WHY JOIN WOLF CRYPTTO (its own section, below channels) ══════ -->
+<section class="why-section" id="why">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center mb-5 reveal">
+        <div class="section-label center">What You Get</div>
+        <h2>Why Join Wolf Cryptto?</h2>
+        <p class="lead-text">Everything you need to trade with confidence — signals, analysis, mentorship, and a global pack behind you.</p>
+      </div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal d1">
+        <div class="why-card">
+          <div class="why-icon">📈</div>
+          <h5>Daily Trading Signals</h5>
+          <p>High-accuracy signals from our expert analysts delivered every single day.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal d2">
+        <div class="why-card">
+          <div class="why-icon">🧠</div>
+          <h5>Technical Analysis</h5>
+          <p>Deep chart breakdowns, support/resistance levels, and market structure explained clearly.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal d3">
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <h5>Pro Mentorship</h5>
+          <p>Learn from seasoned traders who've been navigating the market for years.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal d4">
+        <div class="why-card">
+          <div class="why-icon">🌍</div>
+          <h5>Global Community</h5>
+          <p>Connect with traders worldwide, share ideas, strategies, and grow together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-logo">WOLF <span class="accent">CRYPTTO</span></div>
+    <p class="footer-tagline">Your pack. Your profits. Your community.</p>
+    <div class="mb-3">
+      <a href="mailto:contact@wolfcryptto.com" class="footer-email-link">
+        <i class="bi bi-envelope-fill"></i> contact@wolfcryptto.com
+      </a>
+    </div>
+    <div class="mb-4">
+      <a href="https://wa.me/1234567890" class="btn-footer-wa" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp fs-5"></i> Message Us on WhatsApp
+      </a>
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/1234567890" class="wa" target="_blank" rel="noopener" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://t.me/wolfcryptto"  class="tg" target="_blank" rel="noopener" title="Telegram"><i class="bi bi-telegram"></i></a>
+      <a href="https://youtube.com/@wolfcryptto" class="yt" target="_blank" rel="noopener" title="YouTube"><i class="bi bi-youtube"></i></a>
+      <a href="https://twitter.com/wolfcryptto" class="tw" target="_blank" rel="noopener" title="Twitter"><i class="bi bi-twitter-x"></i></a>
+    </div>
+    <hr class="footer-hr"/>
+    <p class="copy">© 2025 Wolf Cryptto Community. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/1234567890" class="float-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
